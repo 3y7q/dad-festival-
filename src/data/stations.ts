@@ -8,7 +8,7 @@ export const STATIONS: StationMeta[] = [
   { id: 'meaning', number: 5, title: 'الأضداد والمترادفات', subtitle: 'جسر المعاني', icon: '🌉', color: '#e4528a', x: 22, y: 47 },
   { id: 'sentence', number: 6, title: 'أكملي الجملة', subtitle: 'مكتبة الجمل', icon: '📚', color: '#147f7d', x: 47, y: 54 },
   { id: 'spelling', number: 7, title: 'صيد الأخطاء', subtitle: 'مرصد الإملاء', icon: '🔭', color: '#a9711a', x: 73, y: 50 },
-  { id: 'lam', number: 8, title: 'اللام الشمسية والقمرية', subtitle: 'قصر الشمس والقمر', icon: '🌞', color: '#e0ad35', x: 87, y: 25 },
+  { id: 'lam', number: 8, title: 'اللام الشمسية والقمرية', subtitle: 'قصر الشمس والقمر', icon: '🌞', color: '#e0ad35', x: 83, y: 25 },
   { id: 'treasures', number: 9, title: 'كنوز اللغة العربية', subtitle: 'قلعة الكنوز', icon: '💎', color: '#0d7556', x: 59, y: 19 },
   { id: 'final', number: 10, title: 'التحدي الكبير', subtitle: 'قصر الضاد', icon: '🏆', color: '#875318', x: 29, y: 17 },
 ];

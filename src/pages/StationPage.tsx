@@ -196,11 +196,11 @@ export default function StationPage() {
   return (
     <Page className="pt-5">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <Link to="/map" className="btn-ghost py-2 text-sm">→ الخريطة</Link>
-        <div className="text-left">
+        <div>
           <p className="text-xs font-bold text-emerald-700/70 dark:text-emerald-200/70">المحطة {list.findIndex((x) => x.id === meta.id) + 1} · {meta.subtitle}</p>
           <h1 className="font-display text-2xl font-extrabold text-emerald-800 dark:text-gold-200">{meta.icon} {meta.title}</h1>
         </div>
+        <Link to="/map" className="btn-ghost shrink-0 py-2 text-sm">🗺️ الخريطة ←</Link>
       </div>
 
       <section className="card relative overflow-clip p-5 sm:p-8">

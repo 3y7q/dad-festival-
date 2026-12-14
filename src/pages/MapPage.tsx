@@ -70,7 +70,7 @@ export default function MapPage() {
           <CityMap points={list} completed={done} />
           <div className="pointer-events-none absolute inset-0 bg-emerald-950/0 transition dark:bg-emerald-950/25" />
           {/* عنوان الخريطة */}
-          <div className="absolute right-1/2 top-3 translate-x-1/2 rounded-2xl bg-emerald-800/90 px-5 py-1.5 font-display text-lg font-extrabold text-gold-200 shadow-soft">
+          <div className="absolute right-4 top-3 rounded-2xl md:right-1/2 md:translate-x-1/2 bg-emerald-800/90 px-5 py-1.5 font-display text-lg font-extrabold text-gold-200 shadow-soft">
             خريطة مدينة الضاد
           </div>
           {list.map((st, i) => {
@@ -103,7 +103,7 @@ export default function MapPage() {
                   {isCurrent && <span className="absolute inset-0 animate-ping rounded-full border-4 border-gold-300" />}
                 </span>
                 <span
-                  className={`mt-1 whitespace-nowrap rounded-xl px-2.5 py-1 font-display text-[13px] font-extrabold shadow-sm ${
+                  className={`mt-1 whitespace-nowrap rounded-xl px-2.5 py-1 font-display text-[0.82rem] font-extrabold shadow-sm ${
                     unlocked ? 'bg-ivory-50/95 text-emerald-900' : 'bg-stone-200/90 text-stone-500'
                   }`}
                 >
@@ -124,7 +124,31 @@ export default function MapPage() {
           })}
         </div>
       </section>
-      <p className="mt-2 text-center text-xs font-bold text-emerald-700/60 sm:hidden">↔️ اسحبي الخريطة لرؤية كل المحطات</p>
+      <p className="mt-2 text-center text-xs font-bold text-emerald-700/60 md:hidden">↔️ اسحبي الخريطة لرؤية كل المحطات، أو اختاري من القائمة</p>
+
+      {/* قائمة المحطات للشاشات الصغيرة */}
+      <section className="mt-4 grid gap-2 md:hidden" aria-label="قائمة المحطات">
+        {list.map((st, i) => {
+          const prog = profile.stations[st.id];
+          const unlocked = isUnlocked(st.id, profile, s);
+          return (
+            <button
+              key={st.id}
+              onClick={() => open(st.id)}
+              className={`card flex items-center gap-3 p-3 text-right ${current?.id === st.id ? 'ring-4 ring-gold-300' : ''} ${unlocked ? '' : 'opacity-60'}`}
+            >
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full font-display font-extrabold ${prog?.completed ? 'bg-emerald-600 text-white' : unlocked ? 'bg-gold-400 text-emerald-950' : 'bg-stone-400 text-white'}`}>
+                {prog?.completed ? '✓' : unlocked ? i + 1 : '🔒'}
+              </span>
+              <span className="flex-1">
+                <span className="block font-display font-extrabold text-emerald-800 dark:text-gold-200">{st.icon} {st.title}</span>
+                <span className="text-xs font-bold opacity-70">{st.subtitle}</span>
+              </span>
+              {prog?.completed && <Stars n={prog.stars} size={16} />}
+            </button>
+          );
+        })}
+      </section>
 
       {/* الشارات */}
       <section className="card mt-6 p-5">

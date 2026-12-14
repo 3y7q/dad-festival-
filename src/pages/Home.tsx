@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Lantern, Rosette, Star8, Students } from '../art/Decor';
 import { Mascot } from '../art/Mascot';
 import { Page, toArabicDigits } from '../components/ui';
-import { gradeLabel, levelForGrade, levelLabel } from '../data/stations';
+import { GRADE_NAMES, levelForGrade, levelLabel } from '../data/stations';
 import { useStore } from '../lib/store';
 import { sfx } from '../lib/sound';
 import type { Level } from '../lib/types';
@@ -88,7 +88,7 @@ export default function Home() {
         <Lantern className="absolute left-[50%] top-0 h-20 w-8 max-lg:hidden" delay={0.8} />
         <Lantern className="absolute left-6 top-0 h-24 w-9 max-sm:hidden" delay={1.4} />
 
-        <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] [&>*]:min-w-0">
           <div className="text-center lg:text-right">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="chip mx-auto mb-4 bg-white/10 text-gold-200 lg:mx-0">
               <Star8 size={14} /> {s.occasion}
@@ -112,21 +112,19 @@ export default function Home() {
               <Countdown mmdd={s.eventDate} />
             </div>
           </div>
-          <div className="relative mx-auto flex items-end justify-center">
-            <Students className="w-56 sm:w-72" />
-            <div className="absolute -top-16 left-0 sm:-left-6">
-              <div className="relative">
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ delay: 0.6, type: 'spring' }}
-                  className="absolute -top-14 right-16 w-44 rounded-2xl rounded-br-none bg-ivory-50 px-3 py-2 text-center font-display text-sm font-bold text-emerald-900 shadow-soft"
-                >
-                  أهلًا بكِ! أنا «ضادي»، رفيقتكِ في رحلة الضاد ✨
-                </motion.div>
-                <Mascot size={170} mood="wave" />
-              </div>
+          <div className="mx-auto flex items-end justify-center gap-1 sm:gap-3">
+            <div className="flex flex-col items-center">
+              <motion.div
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.6, type: 'spring' }}
+                className="mb-1 w-40 rounded-2xl rounded-bl-none bg-ivory-50 px-3 py-2 text-center font-display text-sm font-bold text-emerald-900 shadow-soft sm:w-44"
+              >
+                أهلًا بكِ! أنا «ضادي»، رفيقتكِ في رحلة الضاد ✨
+              </motion.div>
+              <Mascot size={150} mood="wave" className="max-sm:h-auto max-sm:w-[112px]" />
             </div>
+            <Students className="w-40 shrink sm:w-64 lg:w-72" />
           </div>
         </div>
       </section>
@@ -168,7 +166,7 @@ export default function Home() {
                     }`}
                     aria-pressed={grade === g}
                   >
-                    {gradeLabel(g)}
+                    الصف {GRADE_NAMES[g]}
                   </button>
                 ))}
               </div>

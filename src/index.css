@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory-100 font-body text-emerald-950 antialiased dark:bg-emerald-950 dark:text-ivory-100;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    outline: 3px solid #e9c45a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .bg-arabesque {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23c99222' stroke-opacity='.18' stroke-width='1.2'%3E%3Cpath d='M48 8l11.3 16.7L79 20.7l-4 19.7L91.6 52 75 63.3 79 83l-19.7-4L48 95.6 36.7 79 17 83l4-19.7L4.4 52 21 40.4 17 20.7l19.7 4z'/%3E%3Ccircle cx='48' cy='52' r='14'/%3E%3Cpath d='M0 0l16 16M96 0L80 16M0 96l16-16M96 96L80 80'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .dark .bg-arabesque {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23e9c45a' stroke-opacity='.1' stroke-width='1.2'%3E%3Cpath d='M48 8l11.3 16.7L79 20.7l-4 19.7L91.6 52 75 63.3 79 83l-19.7-4L48 95.6 36.7 79 17 83l4-19.7L4.4 52 21 40.4 17 20.7l19.7 4z'/%3E%3Ccircle cx='48' cy='52' r='14'/%3E%3Cpath d='M0 0l16 16M96 0L80 16M0 96l16-16M96 96L80 80'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .card {
+    @apply rounded-3xl border border-gold-200/70 bg-ivory-50/90 shadow-soft backdrop-blur-sm dark:border-emerald-700/60 dark:bg-emerald-900/80;
+  }
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-2xl px-5 py-3 font-display text-base font-bold transition active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-emerald-500 to-emerald-700 text-ivory-50 shadow-soft hover:from-emerald-400 hover:to-emerald-600;
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-b from-gold-300 to-gold-500 text-emerald-950 shadow-glow hover:from-gold-200 hover:to-gold-400;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-emerald-600/30 bg-white/60 text-emerald-800 hover:bg-white dark:border-emerald-400/30 dark:bg-emerald-800/50 dark:text-ivory-100 dark:hover:bg-emerald-800;
+  }
+  .input {
+    @apply w-full rounded-2xl border-2 border-emerald-600/20 bg-white px-4 py-3 text-lg outline-none transition focus:border-gold-400 focus:ring-4 focus:ring-gold-200 dark:border-emerald-600/50 dark:bg-emerald-950 dark:focus:ring-gold-700/40;
+  }
+  .label {
+    @apply mb-1.5 block font-display text-sm font-bold text-emerald-800 dark:text-emerald-200;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-gold-100 px-3 py-1 text-sm font-bold text-gold-800 dark:bg-gold-900/40 dark:text-gold-200;
+  }
+  .gold-text {
+    @apply bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 bg-clip-text text-transparent;
+  }
+  .choice {
+    @apply relative flex min-h-[64px] w-full items-center justify-center rounded-2xl border-2 border-emerald-600/20 bg-white px-4 py-3 text-center font-display text-xl font-bold text-emerald-900 shadow-sm transition hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md dark:border-emerald-600/40 dark:bg-emerald-800 dark:text-ivory-100;
+  }
+  .tile {
+    @apply flex h-14 w-14 touch-none select-none items-center justify-center rounded-2xl border-b-4 border-gold-600 bg-gradient-to-b from-gold-100 to-gold-300 font-display text-3xl font-extrabold text-emerald-900 shadow-md sm:h-16 sm:w-16;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible !important;
+  }
+  .print-area {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+}

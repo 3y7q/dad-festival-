@@ -147,7 +147,9 @@ function TraceBoard({ text, onChecked }: { text: string; onChecked: (acc: number
     if (d) drawStrokes(d, strokes.current, size, size * 0.055, '#e0ad35');
   }, [size, text, fontReady]);
 
-  useEffect(redraw, [redraw]);
+  useEffect(() => {
+    redraw();
+  }, [redraw]);
 
   useEffect(() => {
     strokes.current = [];

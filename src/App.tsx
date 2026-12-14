@@ -54,7 +54,9 @@ function Loading() {
 
 export default function App() {
   const location = useLocation();
-  useEffect(() => window.scrollTo({ top: 0 }), [location.pathname]);
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [location.pathname]);
   const { config } = useStore();
   return (
     <div className="bg-arabesque min-h-dvh">

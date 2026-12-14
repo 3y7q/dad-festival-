@@ -29,11 +29,6 @@ function Header() {
               <span className="chip">⭐ {profile.points}</span>
             </Link>
           )}
-          {!inTeacher && (
-            <Link to="/teacher" className="rounded-2xl px-3 py-2 text-sm font-bold text-emerald-700/80 hover:bg-white/60 dark:text-emerald-200/80 dark:hover:bg-emerald-800">
-              لوحة المعلمة
-            </Link>
-          )}
           <ThemeToggle />
         </div>
       </div>

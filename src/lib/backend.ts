@@ -154,6 +154,8 @@ export async function saveRoster(list: RosterEntry[]): Promise<void> {
 
 /* ------------------------- مصادقة المعلمة ------------------------- */
 
+import { DEFAULT_TEACHER_PASS } from './teacherPass';
+
 const SESSION = 'dad:teacher-session';
 
 async function pbkdf2(password: string, saltB64: string): Promise<string> {
@@ -167,7 +169,7 @@ async function pbkdf2(password: string, saltB64: string): Promise<string> {
 export const teacherAuth = {
   /** في الوضع المحلي: هل عُيّنت كلمة مرور بعد؟ */
   hasLocalPassword(): boolean {
-    return !!readJSON<{ salt: string; hash: string } | null>(K.pass, null);
+    return true; // توجد دائمًا كلمة مرور افتراضية مضمّنة، فلا يستطيع أحد تعيينها أولًا
   },
   async setLocalPassword(password: string) {
     const salt = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16))));
@@ -185,8 +187,7 @@ export const teacherAuth = {
       }
       return;
     }
-    const stored = readJSON<{ salt: string; hash: string } | null>(K.pass, null);
-    if (!stored) throw new Error('لم تُعيَّن كلمة مرور بعد');
+    const stored = readJSON<{ salt: string; hash: string } | null>(K.pass, null) ?? DEFAULT_TEACHER_PASS;
     if ((await pbkdf2(password, stored.salt)) !== stored.hash) throw new Error('كلمة المرور غير صحيحة');
     sessionStorage.setItem(SESSION, '1');
   },

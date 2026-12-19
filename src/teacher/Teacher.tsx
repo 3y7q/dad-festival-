@@ -33,7 +33,7 @@ function Login({ onDone }: { onDone: () => void }) {
     setBusy(true);
     try {
       if (firstTime) await teacherAuth.setLocalPassword(pass);
-      else await teacherAuth.signIn(email, pass);
+      else await teacherAuth.signIn(email, pass.trim());
       onDone();
     } catch (e) {
       setErr((e as Error).message);
@@ -61,7 +61,7 @@ function Login({ onDone }: { onDone: () => void }) {
           )}
           <div>
             <label className="label" htmlFor="pw">كلمة المرور</label>
-            <input id="pw" type="password" dir="ltr" className="input" value={pass} onChange={(e) => setPass(e.target.value)} required autoComplete={firstTime ? 'new-password' : 'current-password'} />
+            <input id="pw" type="password" dir="ltr" className="input" value={pass} onChange={(e) => setPass(e.target.value)} required autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete={firstTime ? 'new-password' : 'current-password'} />
           </div>
           {firstTime && (
             <div>
